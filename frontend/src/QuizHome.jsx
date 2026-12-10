@@ -25,19 +25,7 @@ function QuizHome({ topics, onStart, onProjects, onHistory, onStudy }) {
         ))}
       </div>
 
-      {/* HOME ACTIONS */}
-      <div className="home-actions">
-
-        {/*<button*/}
-        {/*  type="button"*/}
-        {/*  className="projects-button"*/}
-        {/*  onClick={onProjects}*/}
-        {/*>*/}
-        {/*   Projects*/}
-        {/*</button>*/}
-
-      </div>
-
+      
     </div>
   );
 }
