@@ -14,8 +14,6 @@ function App() {
   const [quizAtHome, setQuizAtHome] = useState(true);
   const quizRef = useRef(null);
 
-  // Pyodide lives here now, not inside Quiz, so both Quiz and Projects
-  // can share the same loaded instance instead of loading it twice.
   const [pyodide, setPyodide] = useState(null);
   const [pyodideReady, setPyodideReady] = useState(false);
 
@@ -73,8 +71,7 @@ function App() {
       />
     );
 } else {
-    // Covers the normal quiz view, and also view === "projects"
-    // since that entry point is disabled for now.
+  
     content = (
       <Quiz
         ref={quizRef}
