@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react";
 import ProjectStep from "./ProjectStep";
 import { fetchProjectSteps, fetchProjectProgress, saveProjectProgress } from "./api";
-import "./Quiz.css"; // reuse existing card/button styles for now
+import "./Quiz.css";
 
-// Combines every html/css/js step's code, up to and including uptoStepNumber,
-// into one { html, css, js } bundle — this is what lets step 3's JS actually
-// find the button that step 1's HTML created.
+
 function buildAccumulatedCode(steps, stepCode, uptoStepNumber) {
   const acc = { html: "", css: "", js: "" };
   steps
@@ -23,11 +21,10 @@ function buildPreviewDoc(acc) {
 
 export default function ProjectView({ project, pyodide, pyodideReady, onExit }) {
   const [steps, setSteps] = useState([]);
-  const [completedSteps, setCompletedSteps] = useState([]); // array of step_numbers
-  const [viewingStep, setViewingStep] = useState(1); // which step is on screen (can go back)
+  const [completedSteps, setCompletedSteps] = useState([]);
+  const [viewingStep, setViewingStep] = useState(1); 
   const [loading, setLoading] = useState(true);
-  // Code for every step the user has touched, keyed by step_number. Lives here
-  // (not in ProjectStep) so the preview can see code from earlier steps too.
+  
   const [stepCode, setStepCode] = useState({});
 
   useEffect(() => {
@@ -57,10 +54,7 @@ export default function ProjectView({ project, pyodide, pyodideReady, onExit }) 
   const currentStepData = steps.find((s) => s.step_number === viewingStep);
   const isCurrentStepLocked = viewingStep > highestUnlocked;
 
-  // Guard against a viewingStep that doesn'''t correspond to any real step
-  // (e.g. stale progress data pointing past the last real step, or a
-  // duplicate/removed row). Instead of crashing to a blank screen, fall
-  // back to the last valid step.
+  
   if (!isCurrentStepLocked && !currentStepData) {
     const lastValidStep = steps.length > 0 ? steps[steps.length - 1].step_number : 1;
     if (viewingStep !== lastValidStep) {
