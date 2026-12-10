@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { markHintUsed } from "./api";
 
-// Runs each check against the iframe's document. Extend this as new check
-// types come up (attribute checks, computed style checks, etc.)
+// Runs each check against the iframe's document. 
 function runChecks(doc, checks) {
   if (!Array.isArray(checks)) return false;
 
@@ -22,9 +21,7 @@ function runChecks(doc, checks) {
       if (check.type === "count") {
         return doc.querySelectorAll(check.selector).length >= check.min;
       }
-      // Simulates a real interaction, then asserts on what happened.
-      // e.g. { type: "interaction", trigger: "#add-btn", event: "click",
-      //        assert: { type: "count", selector: "#todo-list li", min: 1 } }
+      
       if (check.type === "computedStyle") {
         const el = doc.querySelector(check.selector);
         if (!el) return false;
@@ -32,9 +29,7 @@ function runChecks(doc, checks) {
         return styles[check.property] === check.expected;
       }
       if (check.type === "interaction") {
-        // setValueOn lets you type into one element (e.g. an input) before
-        // triggering an event on a different element (e.g. a button) --
-        // needed for "type something, click Add, see it appear" checks.
+        
         if (check.setValueOn) {
           const valueEl = doc.querySelector(check.setValueOn);
           if (valueEl) valueEl.value = check.value ?? "";
@@ -71,7 +66,7 @@ export default function ProjectStep({
   isLastStep,
 }) {
   const [output, setOutput] = useState("");
-  const [feedback, setFeedback] = useState(null); // { correct: bool }
+  const [feedback, setFeedback] = useState(null); 
   const iframeRef = useRef(null);
   const [previewReady, setPreviewReady] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -124,8 +119,7 @@ export default function ProjectStep({
       return;
     }
 
-    // Make sure checks are always an array (mysql-connector can return
-    // JSON columns as either a parsed value or a raw string depending on version).
+    
     let checks = step.checks || [];
     if (typeof checks === "string") {
       try {
@@ -159,7 +153,6 @@ export default function ProjectStep({
   function handleShowHint() {
     setShowHint(true);
     markHintUsed(projectId, step.step_number, "hint").catch(() => {
-      // Non-critical — don't block the UI on analytics failing.
     });
   }
 
