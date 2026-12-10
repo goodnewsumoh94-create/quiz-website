@@ -9,8 +9,7 @@ function DebuggingChallenge({ question, onComplete }) {
         setStatus("");
         setOutput("");
 
-        // For now, we don't execute arbitrary code in the browser.
-        // We compare the submitted code against the expected solution.
+        
         if (code.trim() === question.solution_code.trim()) {
             setOutput(question.expected_output);
             setStatus("correct");
