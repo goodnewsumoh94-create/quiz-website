@@ -25,7 +25,7 @@ const Quiz = forwardRef(function Quiz({ onShowHistory, onshowStudy, onHomeChange
   // --- Coding-exercise specific state ---
   const [code, setCode] = useState("");
   const [codeOutput, setCodeOutput] = useState("");
-  const [codeFeedback, setCodeFeedback] = useState(null); // { correct: bool }
+  const [codeFeedback, setCodeFeedback] = useState(null); 
   const [quizMode, setQuizMode] = useState(null);
   const [shuffledOptions, setShuffledOptions] = useState([]);
   const [showSolution, setShowSolution] = useState(false);
@@ -64,9 +64,7 @@ console.log("SOLUTION:", currentQuestion?.solution_code);
 useEffect(() => {
   if (!currentQuestion || currentQuestion.question_type === "coding") return;
 
-  // originalLetter is what gets submitted to the backend (matches correct_option in the DB).
-  // displayLetter is reassigned below so the screen always shows A, B, C, D in order,
-  // regardless of which original option ends up in which slot.
+  
   const options = [
     { originalLetter: "A", text: currentQuestion.option_a },
     { originalLetter: "B", text: currentQuestion.option_b },
