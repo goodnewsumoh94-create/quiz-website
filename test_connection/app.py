@@ -8,7 +8,7 @@ import datetime
 from functools import wraps
 from werkzeug.security import generate_password_hash, check_password_hash
 
-load_dotenv()  # only does anything locally; Render ignores this and uses its own env vars
+load_dotenv() 
 
 app = Flask(__name__)
 
@@ -305,8 +305,7 @@ def save_project_progress():
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
 
-    # Enforce sequential unlocking server-side: you can only complete step N
-    # if you've already completed step N-1 (or you're completing step 1).
+    
     if step_number > 1:
         cursor.execute("""
             SELECT 1 FROM project_progress
@@ -334,7 +333,7 @@ def mark_hint_used():
     data = request.get_json()
     project_id = data["project_id"]
     step_number = data["step_number"]
-    hint_type = data.get("type", "hint")  # "hint" or "solution"
+    hint_type = data.get("type", "hint")  
 
     column = "solution_used" if hint_type == "solution" else "hint_used"
 
